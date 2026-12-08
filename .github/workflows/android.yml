@@ -56,7 +56,7 @@ jobs:
         shell: bash
         run: |
           set +e
-          ./gradlew test --no-daemon --stacktrace 2>&1 | tee /tmp/luna-gradle-test.log
+          timeout --signal=TERM --kill-after=30s 25m ./gradlew test --no-daemon --console=plain --stacktrace 2>&1 | tee /tmp/luna-gradle-test.log
           result=${PIPESTATUS[0]}
           if [ "$result" -ne 0 ]; then
             echo "::error title=Gradle test failure::Failure summary"
@@ -74,7 +74,7 @@ jobs:
         shell: bash
         run: |
           set +e
-          ./gradlew assembleDebug --no-daemon --stacktrace 2>&1 | tee /tmp/luna-gradle-assemble.log
+          timeout --signal=TERM --kill-after=30s 20m ./gradlew assembleDebug --no-daemon --console=plain --stacktrace 2>&1 | tee /tmp/luna-gradle-assemble.log
           result=${PIPESTATUS[0]}
           if [ "$result" -ne 0 ]; then
             echo "::error title=Gradle assemble failure::Failure summary"

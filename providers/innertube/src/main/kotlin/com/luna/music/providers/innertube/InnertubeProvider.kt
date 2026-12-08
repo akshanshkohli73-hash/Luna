@@ -208,5 +208,5 @@ class InnertubeProvider(
     // ProviderHost is supplied by the app (sandbox for http/storage). If a raw
     // OkHttp call is preferred, the host is unused for transport here.
     @Suppress("unused")
-    private fun unusedHost(): HttpResponse? = host.http(HttpRequest("https://music.youtube.com"))
+    private suspend fun unusedHost(): HttpResponse? = host.http(HttpRequest("https://music.youtube.com"))
 }
