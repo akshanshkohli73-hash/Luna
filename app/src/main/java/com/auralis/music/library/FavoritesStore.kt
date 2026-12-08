@@ -8,7 +8,7 @@ class FavoritesStore(context: Context) {
 
     fun readIds(): Set<Long> = preferences.getStringSet(KEY, emptySet())
         .orEmpty()
-        .mapNotNull(String::toLongOrNull)
+        .mapNotNull { value -> value.toLongOrNull() }
         .toSet()
 
     fun writeIds(ids: Set<Long>) {
