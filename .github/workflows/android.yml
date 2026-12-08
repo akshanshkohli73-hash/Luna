@@ -59,14 +59,18 @@ jobs:
           ./gradlew test --no-daemon --stacktrace 2>&1 | tee /tmp/luna-gradle-test.log
           result=${PIPESTATUS[0]}
           if [ "$result" -ne 0 ]; then
-            echo "::error title=Gradle test failure::Last 60 log lines follow"
-            tail -n 60 /tmp/luna-gradle-test.log | while IFS= read -r line; do
+            echo "::error title=Gradle test failure::Failure summary"
+            grep -E '(^e: |^w: |^FAILURE:|^\\* What went wrong:|^Execution failed for task|^> Task|^Caused by:|^.*FAILED$|^Failures:|There were failing tests)' /tmp/luna-gradle-test.log | tail -n 30 | while IFS= read -r line; do
+              echo "::error file=gradle-test.log::$line"
+            done
+            tail -n 12 /tmp/luna-gradle-test.log | while IFS= read -r line; do
               echo "::error file=gradle-test.log::$line"
             done
             exit "$result"
           fi
 
       - name: Assemble debug APK
+        if: ${{ always() && !cancelled() }}
         shell: bash
         run: |
           set +e
@@ -81,6 +85,7 @@ jobs:
           fi
 
       - name: Verify APK
+        if: ${{ always() && !cancelled() }}
         run: |
           APK="app/build/outputs/apk/debug/app-debug.apk"
           test -s "$APK"
@@ -90,6 +95,7 @@ jobs:
           stat --format='APK size: %s bytes' "$APK"
 
       - name: Upload APK artifact
+        if: ${{ always() && !cancelled() && hashFiles('app/build/outputs/apk/debug/app-debug.apk') != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: Luna-debug-apk
