@@ -35,9 +35,9 @@ import androidx.media3.common.Player.REPEAT_MODE_ALL
 import androidx.media3.common.Player.REPEAT_MODE_OFF
 import androidx.media3.common.Player.REPEAT_MODE_ONE
 import androidx.media3.exoplayer.ExoPlayer
-import androidx.media3.session.MediaLibrarySession
+import androidx.media3.session.MediaLibraryService
+import androidx.media3.session.MediaLibraryService.MediaLibrarySession
 import androidx.media3.session.MediaSession
-import androidx.media3.session.MediaSessionService
 import com.luna.music.common.LunaConstants
 import com.luna.music.model.Song
 import kotlinx.coroutines.CoroutineScope
@@ -53,7 +53,7 @@ import kotlinx.coroutines.launch
 /** Resolves a Song into a playable URL. Supplied by the app (e.g. Innertube). */
 typealias StreamResolver = suspend (Song) -> String?
 
-class LunaMusicService : MediaSessionService(), PlaybackEngine, VolumeController {
+class LunaMusicService : MediaLibraryService(), PlaybackEngine, VolumeController {
     private lateinit var player: ExoPlayer
     private lateinit var session: MediaLibrarySession
 
@@ -135,8 +135,6 @@ class LunaMusicService : MediaSessionService(), PlaybackEngine, VolumeController
                     LunaMediaLibrarySessionCallback(),
                 ).setSessionActivity(buildContentIntent())
                 .build()
-        setMediaSession(session)
-
         // Notification: the service must run in the foreground while playing, and
         // DefaultMediaNotificationProvider renders the system media notification
         // (lock-screen + control-center controls). Adapted from VIVI's MusicService
@@ -360,7 +358,7 @@ class LunaMusicService : MediaSessionService(), PlaybackEngine, VolumeController
         }
     }
 
-    override fun onGetSession(): MediaSession = session
+    override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaLibrarySession = session
 
     companion object {
         const val NOTIFICATION_ID = LunaConstants.PLAYER_NOTIFICATION_ID
