@@ -25,11 +25,32 @@ jobs:
       - name: Install Android platform and build tools
         shell: bash
         run: |
-          test -n "${ANDROID_HOME:-}"
-          sdkmanager_path="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager -print | sort -V | tail -n 1)"
-          test -n "$sdkmanager_path"
-          yes | "$sdkmanager_path" --licenses >/dev/null
-          "$sdkmanager_path" "platforms;android-36" "build-tools;36.0.0"
+          set +e
+          (
+            sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+            echo "Android SDK root: $sdk_root"
+            ls -ld "$sdk_root" || exit 2
+            sdkmanager_path="$(command -v sdkmanager 2>/dev/null)"
+            if [ -z "$sdkmanager_path" ]; then
+              sdkmanager_path="$(find "$sdk_root" -type f -name sdkmanager -print 2>/dev/null | sort -V | tail -n 1)"
+            fi
+            echo "sdkmanager: ${sdkmanager_path:-not found}"
+            test -n "$sdkmanager_path" || exit 3
+            yes | "$sdkmanager_path" --licenses
+            license_status=$?
+            [ "$license_status" -eq 0 ] || exit "$license_status"
+            "$sdkmanager_path" "platforms;android-36" "build-tools;36.0.0"
+          ) 2>&1 | tee android-sdk-setup.log
+          result=${PIPESTATUS[0]}
+          exit "$result"
+      - name: Upload Android SDK setup diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-sdk-diagnostics
+          path: android-sdk-setup.log
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Lint, unit test and assemble
         run: ./gradlew --no-daemon lintDebug testDebugUnitTest assembleDebug
       - name: Upload installable debug APK
