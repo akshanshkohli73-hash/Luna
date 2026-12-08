@@ -1,0 +1,84 @@
+Luna — Unified Music Application
+Copyright (C) 2024-2026 The Luna Contributors
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+------------------------------------------------------------------------
+SOURCE-CODE ATTRIBUTION
+------------------------------------------------------------------------
+Luna is a unified music application built by researching and integrating
+the strongest capabilities of three open-source GPL-3.0 music
+applications. Where source code was reused or adapted, the original
+project, file, and license are credited below in accordance with the
+GNU General Public License v3.0 and each project's attribution
+requirements.
+
+1. Echo Music (EchoMusicApp/Echo-Music)
+   - License: GPL-3.0
+   - Reused / adapted:
+     * core/dsp : BiquadFilter, FilterType, ParametricEQ,
+       SavedEQProfile, ParametricEQParser
+       (orig: echo/dsp-core/.../dsp/core/*)
+     * core/playback : EqualPowerCurve crossfade math, SleepTimer
+       fade-out logic
+       (orig: echo/playback/.../crossfade/EqualPowerCurve.kt,
+              echo/playback/.../playback/SleepTimer.kt)
+     * core/lyrics : multi-provider lyrics fetch/cache/synced-priority
+       orchestration pattern (LyricsHelper)
+       (orig: echo/lyrics/.../lyrics/LyricsHelper.kt)
+
+2. VIVI Music (vivizzz007/vivi-music)
+   - License: GPL-3.0
+   - Reused / adapted (as architectural reference and components):
+     * core/playback : Media3 MediaSessionService + ExoPlayer engine
+       architecture, PlayerConnection binding, DownloadManager wiring,
+       StreamUrlCache expiry strategy
+       (orig: vivi/app/.../playback/MusicService.kt,
+              vivi/app/.../playback/PlayerConnection.kt,
+              vivi/app/.../playback/StreamUrlCache.kt,
+              vivi/app/.../playback/DownloadUtil.kt)
+     * Word-level / karaoke lyrics synchronization approach
+       (orig: vivi/app/.../lyrics/*)
+     * Lyrics translation provider integration (DeepL)
+
+3. Mochy Music (realidkroo/Mochy-Music)
+   - License: GPL-3.0
+   - Reused / adapted:
+     * providers/api : provider-abstraction interfaces
+       (CatalogModule, ServiceIntegrationModule, ModuleHost,
+        ModuleArt, ModuleIdentity, ModuleFields)
+       (orig: mochy/modules/api/.../module/*)
+     * Advanced DSP engine concept (JamesDSP / EEL2) — referenced for
+       the Audio Lab roadmap; not vendored as binary.
+
+All three upstream projects are licensed under the GNU General Public
+License v3.0. Luna is therefore distributed under the same license.
+Every reused file retains its original copyright notice where present,
+and the originating repository is credited in the relevant source file
+header and in docs/SOURCE_CODE_INTEGRATION.md.
+
+------------------------------------------------------------------------
+THIRD-PARTY LIBRARIES
+------------------------------------------------------------------------
+Luna depends on numerous third-party libraries (AndroidX, Jetpack
+Compose, Media3, Hilt, Kotlinx Serialization, Room, etc.). Each is
+distributed under its own compatible license (mostly Apache-2.0 or
+MIT). See docs/DEPENDENCY_DECISIONS.md for the full inventory and
+license compatibility analysis.
+
+This software is not affiliated with, nor endorsed by, YouTube,
+YouTube Music, Spotify, Apple Music, JioSaavn, Navidrome, or any other
+music service. It integrates only with public, undocumented or
+user-authenticated endpoints at the user's own risk and in accordance
+with each service's terms.

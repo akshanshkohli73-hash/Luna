@@ -1,0 +1,125 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "luna_v1_local_library",
+    "entities": [
+      {
+        "tableName": "songs",
+        "fields": [
+          {"fieldPath": "songId", "columnName": "songId", "affinity": "TEXT", "notNull": true},
+          {"fieldPath": "title", "columnName": "title", "affinity": "TEXT", "notNull": true},
+          {"fieldPath": "artistId", "columnName": "artistId", "affinity": "TEXT", "notNull": false},
+          {"fieldPath": "artistName", "columnName": "artistName", "affinity": "TEXT", "notNull": true, "defaultValue": "''"},
+          {"fieldPath": "albumId", "columnName": "albumId", "affinity": "TEXT", "notNull": false},
+          {"fieldPath": "albumTitle", "columnName": "albumTitle", "affinity": "TEXT", "notNull": false},
+          {"fieldPath": "durationSeconds", "columnName": "durationSeconds", "affinity": "INTEGER", "notNull": true, "defaultValue": "0"},
+          {"fieldPath": "thumbnailUrl", "columnName": "thumbnailUrl", "affinity": "TEXT", "notNull": false},
+          {"fieldPath": "streamToken", "columnName": "streamToken", "affinity": "TEXT", "notNull": false},
+          {"fieldPath": "providerId", "columnName": "providerId", "affinity": "TEXT", "notNull": true, "defaultValue": "'innertube'"},
+          {"fieldPath": "bitrateKbps", "columnName": "bitrateKbps", "affinity": "INTEGER", "notNull": false},
+          {"fieldPath": "isExplicit", "columnName": "isExplicit", "affinity": "INTEGER", "notNull": true, "defaultValue": "0"},
+          {"fieldPath": "dateAdded", "columnName": "dateAdded", "affinity": "INTEGER", "notNull": true},
+          {"fieldPath": "playCount", "columnName": "playCount", "affinity": "INTEGER", "notNull": true, "defaultValue": "0"}
+        ],
+        "primaryKey": {"columnNames": ["songId"], "autoGenerate": false},
+        "indices": [
+          {"name": "index_songs_title", "unique": false, "columnNames": ["title"]},
+          {"name": "index_songs_album_id", "unique": false, "columnNames": ["albumId"]},
+          {"name": "index_songs_artist_id", "unique": false, "columnNames": ["artistId"]}
+        ],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "albums",
+        "fields": [
+          {"fieldPath": "albumId", "columnName": "albumId", "affinity": "TEXT", "notNull": true},
+          {"fieldPath": "title", "columnName": "title", "affinity": "TEXT", "notNull": true},
+          {"fieldPath": "artistName", "columnName": "artistName", "affinity": "TEXT", "notNull": true, "defaultValue": "''"},
+          {"fieldPath": "year", "columnName": "year", "affinity": "INTEGER", "notNull": false},
+          {"fieldPath": "thumbnailUrl", "columnName": "thumbnailUrl", "affinity": "TEXT", "notNull": false},
+          {"fieldPath": "songCount", "columnName": "songCount", "affinity": "INTEGER", "notNull": true, "defaultValue": "0"}
+        ],
+        "primaryKey": {"columnNames": ["albumId"], "autoGenerate": false},
+        "indices": [{"name": "index_albums_title", "unique": false, "columnNames": ["title"]}],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "artists",
+        "fields": [
+          {"fieldPath": "artistId", "columnName": "artistId", "affinity": "TEXT", "notNull": true},
+          {"fieldPath": "name", "columnName": "name", "affinity": "TEXT", "notNull": true},
+          {"fieldPath": "thumbnailUrl", "columnName": "thumbnailUrl", "affinity": "TEXT", "notNull": false}
+        ],
+        "primaryKey": {"columnNames": ["artistId"], "autoGenerate": false},
+        "indices": [{"name": "index_artists_name", "unique": false, "columnNames": ["name"]}],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "playlists",
+        "fields": [
+          {"fieldPath": "playlistId", "columnName": "playlistId", "affinity": "TEXT", "notNull": true},
+          {"fieldPath": "name", "columnName": "name", "affinity": "TEXT", "notNull": true},
+          {"fieldPath": "description", "columnName": "description", "affinity": "TEXT", "notNull": false},
+          {"fieldPath": "thumbnailUrl", "columnName": "thumbnailUrl", "affinity": "TEXT", "notNull": false},
+          {"fieldPath": "isEditable", "columnName": "isEditable", "affinity": "INTEGER", "notNull": true, "defaultValue": "1"},
+          {"fieldPath": "createdAt", "columnName": "createdAt", "affinity": "INTEGER", "notNull": true}
+        ],
+        "primaryKey": {"columnNames": ["playlistId"], "autoGenerate": false},
+        "foreignKeys": []
+      },
+      {
+        "tableName": "playlist_songs",
+        "fields": [
+          {"fieldPath": "playlistId", "columnName": "playlistId", "affinity": "TEXT", "notNull": true},
+          {"fieldPath": "songId", "columnName": "songId", "affinity": "TEXT", "notNull": true},
+          {"fieldPath": "position", "columnName": "position", "affinity": "INTEGER", "notNull": true}
+        ],
+        "primaryKey": {"columnNames": ["playlistId", "songId"], "autoGenerate": false},
+        "indices": [{"name": "index_playlist_songs_songId", "unique": false, "columnNames": ["songId"]}],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "favorites",
+        "fields": [
+          {"fieldPath": "songId", "columnName": "songId", "affinity": "TEXT", "notNull": true},
+          {"fieldPath": "addedAt", "columnName": "addedAt", "affinity": "INTEGER", "notNull": true}
+        ],
+        "primaryKey": {"columnNames": ["songId"], "autoGenerate": false},
+        "foreignKeys": []
+      },
+      {
+        "tableName": "history",
+        "fields": [
+          {"fieldPath": "id", "columnName": "id", "affinity": "INTEGER", "notNull": true},
+          {"fieldPath": "songId", "columnName": "songId", "affinity": "TEXT", "notNull": true},
+          {"fieldPath": "playedAt", "columnName": "playedAt", "affinity": "INTEGER", "notNull": true},
+          {"fieldPath": "durationListenedSeconds", "columnName": "durationListenedSeconds", "affinity": "INTEGER", "notNull": true, "defaultValue": "0"}
+        ],
+        "primaryKey": {"columnNames": ["id"], "autoGenerate": true},
+        "indices": [{"name": "index_history_playedAt", "unique": false, "columnNames": ["playedAt"]}],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "search_history",
+        "fields": [
+          {"fieldPath": "query", "columnName": "query", "affinity": "TEXT", "notNull": true},
+          {"fieldPath": "lastSearched", "columnName": "lastSearched", "affinity": "INTEGER", "notNull": true}
+        ],
+        "primaryKey": {"columnNames": ["query"], "autoGenerate": false},
+        "foreignKeys": []
+      }
+    ],
+    "views": [],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS `songs` (`songId` TEXT NOT NULL, `title` TEXT NOT NULL, `artistId` TEXT, `artistName` TEXT NOT NULL DEFAULT '', `albumId` TEXT, `albumTitle` TEXT, `durationSeconds` INTEGER NOT NULL DEFAULT 0, `thumbnailUrl` TEXT, `streamToken` TEXT, `providerId` TEXT NOT NULL DEFAULT 'innertube', `bitrateKbps` INTEGER, `isExplicit` INTEGER NOT NULL DEFAULT 0, `dateAdded` INTEGER NOT NULL, `playCount` INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(`songId`))",
+      "CREATE TABLE IF NOT EXISTS `albums` (`albumId` TEXT NOT NULL, `title` TEXT NOT NULL, `artistName` TEXT NOT NULL DEFAULT '', `year` INTEGER, `thumbnailUrl` TEXT, `songCount` INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(`albumId`))",
+      "CREATE TABLE IF NOT EXISTS `artists` (`artistId` TEXT NOT NULL, `name` TEXT NOT NULL, `thumbnailUrl` TEXT, PRIMARY KEY(`artistId`))",
+      "CREATE TABLE IF NOT EXISTS `playlists` (`playlistId` TEXT NOT NULL, `name` TEXT NOT NULL, `description` TEXT, `thumbnailUrl` TEXT, `isEditable` INTEGER NOT NULL DEFAULT 1, `createdAt` INTEGER NOT NULL, PRIMARY KEY(`playlistId`))",
+      "CREATE TABLE IF NOT EXISTS `playlist_songs` (`playlistId` TEXT NOT NULL, `songId` TEXT NOT NULL, `position` INTEGER NOT NULL, PRIMARY KEY(`playlistId`, `songId`))",
+      "CREATE TABLE IF NOT EXISTS `favorites` (`songId` TEXT NOT NULL, `addedAt` INTEGER NOT NULL, PRIMARY KEY(`songId`))",
+      "CREATE TABLE IF NOT EXISTS `history` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `songId` TEXT NOT NULL, `playedAt` INTEGER NOT NULL, `durationListenedSeconds` INTEGER NOT NULL DEFAULT 0)",
+      "CREATE TABLE IF NOT EXISTS `search_history` (`query` TEXT NOT NULL, `lastSearched` INTEGER NOT NULL, PRIMARY KEY(`query`))"
+    ]
+  }
+}

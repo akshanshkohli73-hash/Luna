@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="200" viewBox="0 0 720 200">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6C5CE7"/>
+      <stop offset="1" stop-color="#8E7CFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="200" fill="#0E0E12"/>
+  <circle cx="360" cy="100" r="60" fill="url(#g)"/>
+  <path d="M360 60 a40 40 0 1 0 0 80 a32 32 0 1 1 0 -80z" fill="#0E0E12"/>
+  <text x="360" y="180" font-family="sans-serif" font-size="34" fill="#FFFFFF" text-anchor="middle" font-weight="700">Luna — your music, your way</text>
+</svg>
