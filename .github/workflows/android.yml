@@ -27,6 +27,7 @@ jobs:
         run: |
           set +e
           (
+            set +o pipefail
             sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
             echo "Android SDK root: $sdk_root"
             ls -ld "$sdk_root" || exit 2
