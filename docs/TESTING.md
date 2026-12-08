@@ -22,8 +22,8 @@ Run locally with a configured Android SDK and JDK 17:
   did not run. No workflow artifact/APK was produced by that run.
 - A second CI workflow attempt likewise failed before build execution. The
   workflow has since been simplified to use the committed Gradle 8.9 wrapper,
-  standard JDK/Android SDK setup, a strict APK existence check and artifact
-  upload. This revision still requires a completed Actions run to verify it.
+  the Ubuntu runner's preinstalled Android SDK (verified before use), a strict
+  APK existence check and artifact upload. This revision still requires a completed Actions run to verify it.
 - The current Agent Mode environment has no Java runtime or Android SDK, so a
   local Gradle build, unit-test run, APK generation and device test cannot be
   performed here. Do not treat source presence or workflow configuration as a
