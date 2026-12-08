@@ -10,6 +10,7 @@
  */
 package com.luna.music.playback.audio
 
+import androidx.media3.common.C
 import androidx.media3.common.audio.AudioProcessor
 import androidx.media3.common.audio.AudioProcessor.AudioFormat
 import androidx.media3.common.util.UnstableApi
@@ -29,7 +30,7 @@ class SilenceDetectorAudioProcessor(
     private var outputBuffer: ByteBuffer = EMPTY_BUFFER
 
     override fun configure(inputAudioFormat: AudioFormat): AudioFormat {
-        if (inputAudioFormat.encoding != AudioFormat.ENCODING_PCM_16BIT) {
+        if (inputAudioFormat.encoding != C.ENCODING_PCM_16BIT) {
             throw AudioProcessor.UnhandledAudioFormatException(inputAudioFormat)
         }
         inputFormat = inputAudioFormat

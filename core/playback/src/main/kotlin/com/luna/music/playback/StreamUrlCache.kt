@@ -46,10 +46,11 @@ object StreamUrlCache {
             }
         }
 
-    suspend fun invalidate(songId: String) =
+    suspend fun invalidate(songId: String) {
         mutex.withLock {
             cache.remove(songId)
         }
+    }
 
     suspend fun clear() = mutex.withLock { cache.clear() }
 

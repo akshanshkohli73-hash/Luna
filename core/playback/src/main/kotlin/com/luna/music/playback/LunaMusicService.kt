@@ -36,6 +36,8 @@ import androidx.media3.common.Player.REPEAT_MODE_OFF
 import androidx.media3.common.Player.REPEAT_MODE_ONE
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.session.MediaLibraryService
+import androidx.media3.session.LibraryResult
+import androidx.media3.session.MediaLibraryService.LibraryParams
 import androidx.media3.session.MediaLibraryService.MediaLibrarySession
 import androidx.media3.session.MediaSession
 import com.luna.music.common.LunaConstants
@@ -344,8 +346,8 @@ class LunaMusicService : MediaLibraryService(), PlaybackEngine, VolumeController
         override fun onGetLibraryRoot(
             session: MediaLibrarySession,
             browser: MediaSession.ControllerInfo,
-            params: MediaLibrarySession.LibraryParams?,
-        ): com.google.common.util.concurrent.ListenableFuture<MediaLibrarySession.LibraryResult<MediaItem>> {
+            params: LibraryParams?,
+        ): com.google.common.util.concurrent.ListenableFuture<LibraryResult<MediaItem>> {
             val root =
                 MediaItem
                     .Builder()
@@ -353,7 +355,7 @@ class LunaMusicService : MediaLibraryService(), PlaybackEngine, VolumeController
                     .setMediaMetadata(MediaMetadata.Builder().setTitle("Luna").build())
                     .build()
             return com.google.common.util.concurrent.Futures.immediateFuture(
-                MediaLibrarySession.LibraryResult.ofItem(root, MediaLibrarySession.LibraryResult.RESULT_SUCCESS),
+                LibraryResult.ofItem(root, params),
             )
         }
     }
