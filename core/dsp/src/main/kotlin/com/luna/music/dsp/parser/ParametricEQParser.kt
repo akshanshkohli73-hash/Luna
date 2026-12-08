@@ -57,8 +57,8 @@ object ParametricEQParser {
         return match?.groupValues?.get(1)?.toDoubleOrNull() ?: 0.0
     }
 
-    private fun parseFilterLine(line: String): ParametricEQBand? =
-        try {
+    private fun parseFilterLine(line: String): ParametricEQBand? {
+        return try {
             if (!line.contains("ON", ignoreCase = true)) return null
             val filterType = parseFilterType(line) ?: return null
             val frequency = parseValue(line, "Fc", "Hz") ?: return null
@@ -68,6 +68,7 @@ object ParametricEQParser {
         } catch (_: Exception) {
             null
         }
+    }
 
     private fun parseFilterType(line: String): FilterType? =
         when {
