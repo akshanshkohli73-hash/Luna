@@ -46,6 +46,7 @@ dependencies {
     implementation(libs.composeFoundation)
     implementation(libs.composeMaterial3)
     implementation(libs.composeMaterialIconsCore)
+    implementation(libs.composeMaterialIconsExtended)
     implementation(libs.media3Exoplayer)
     implementation(libs.media3Session)
 
