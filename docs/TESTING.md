@@ -17,13 +17,19 @@ Run locally with a configured Android SDK and JDK 17:
 
 ## Verification status (2026-12-08)
 
-- The remote development branch's first CI run reached the Android SDK setup
-  step but failed there; the subsequent test, APK assembly and artifact steps
-  did not run. No workflow artifact/APK was produced by that run.
-- A second CI workflow attempt likewise failed before build execution. The
-  workflow has since been simplified to use the committed Gradle 8.9 wrapper,
-  the Ubuntu runner's preinstalled Android SDK (verified before use), a strict
-  APK existence check and artifact upload. This revision still requires a completed Actions run to verify it.
+- An earlier remote-branch CI run failed at the Android SDK setup step; tests,
+  APK assembly and artifact upload did not run.
+- On this branch, CI run
+  [48011870626](https://github.com/akshanshkohli73-hash/Luna/actions/runs/48011870626)
+  failed at `android-actions/setup-android@v3`, before build execution.
+- Run
+  [48011950288](https://github.com/akshanshkohli73-hash/Luna/actions/runs/48011950288)
+  verified that the runner did not have `sdkmanager` available, so relying on a
+  preinstalled SDK is not viable. The workflow now uses the official SDK setup
+  action and explicitly verifies `sdkmanager` before installing packages. The
+  precise cause of the SDK action failure could not be determined because the
+  hosted Actions log endpoint returned EOF from this environment. No APK or
+  artifact has been produced; a successful SDK setup/build run is still needed.
 - The current Agent Mode environment has no Java runtime or Android SDK, so a
   local Gradle build, unit-test run, APK generation and device test cannot be
   performed here. Do not treat source presence or workflow configuration as a
