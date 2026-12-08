@@ -53,7 +53,9 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 /** Resolves a Song into a playable URL. Supplied by the app (e.g. Innertube). */
-typealias StreamResolver = suspend (Song) -> String?
+fun interface StreamResolver {
+    suspend fun resolve(song: Song): String?
+}
 
 class LunaMusicService : MediaLibraryService(), PlaybackEngine, VolumeController {
     private lateinit var player: ExoPlayer
@@ -220,7 +222,7 @@ class LunaMusicService : MediaLibraryService(), PlaybackEngine, VolumeController
     }
 
     private suspend fun loadAndPlay(song: Song) {
-        val url = streamResolver?.invoke(song) ?: return
+        val url = streamResolver?.resolve(song) ?: return
         val mediaItem =
             MediaItem
                 .Builder()

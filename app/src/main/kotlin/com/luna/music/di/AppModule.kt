@@ -69,9 +69,8 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun provideStreamResolver(innertube: InnertubeProvider): StreamResolver = { song: Song ->
-        innertube.resolveStream(song)
-    }
+    fun provideStreamResolver(innertube: InnertubeProvider): StreamResolver =
+        StreamResolver { song -> innertube.resolveStream(song) }
 
     @Provides
     @Singleton
