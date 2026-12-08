@@ -69,6 +69,17 @@ jobs:
             exit "$result"
           fi
 
+      - name: Upload unit test reports
+        if: ${{ always() && !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: Luna-unit-test-reports
+          path: |
+            **/build/test-results/**/*.xml
+            **/build/reports/tests/**
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Assemble debug APK
         if: ${{ always() && !cancelled() }}
         shell: bash

@@ -38,7 +38,9 @@ private class SimpleProviderHost : ProviderHost {
     override suspend fun http(request: com.luna.music.providers.api.HttpRequest): com.luna.music.providers.api.HttpResponse =
         throw UnsupportedOperationException("InnertubeProvider uses its own OkHttp client")
 
-    override fun log(message: String) = android.util.Log.d("Luna/Provider", message)
+    override fun log(message: String) {
+        android.util.Log.d("Luna/Provider", message)
+    }
 
     override fun get(key: String): String? = store[key]
 
