@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -38,6 +39,7 @@ import com.luna.music.model.Song
 import com.luna.music.ui.components.Artwork
 import com.luna.music.ui.viewmodel.HomeViewModel
 import com.luna.music.ui.viewmodel.PlayerViewModel
+import com.luna.music.ui.viewmodel.playSongEntity
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

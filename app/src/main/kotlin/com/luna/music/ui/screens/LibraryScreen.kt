@@ -32,6 +32,7 @@ import com.luna.music.model.Song
 import com.luna.music.ui.components.Artwork
 import com.luna.music.ui.viewmodel.LibraryViewModel
 import com.luna.music.ui.viewmodel.PlayerViewModel
+import com.luna.music.ui.viewmodel.playSongEntity
 
 @Composable
 fun LibraryScreen(
