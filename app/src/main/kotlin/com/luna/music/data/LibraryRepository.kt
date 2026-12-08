@@ -49,7 +49,7 @@ class LibraryRepository
 
         suspend fun upsertSongs(songs: List<SongEntity>) = songDao.upsertAll(songs)
 
-        suspend fun addFavorite(songId: String) = favoriteDao.add(songId)
+        suspend fun addFavorite(songId: String) = favoriteDao.add(FavoriteEntity(songId))
 
         suspend fun removeFavorite(songId: String) = favoriteDao.remove(songId)
 

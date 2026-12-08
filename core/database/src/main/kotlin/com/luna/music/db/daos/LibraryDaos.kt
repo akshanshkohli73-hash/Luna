@@ -75,9 +75,9 @@ interface FavoriteDao {
     fun observeIsFavorite(id: String): Flow<Boolean>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun add(songId: String)
+    suspend fun add(favorite: FavoriteEntity)
 
-    @Query("DELETE FROM favorites WHERE songId = :id")
+    @Query("DELETE FROM favorites WHERE songId = :songId")
     suspend fun remove(songId: String)
 }
 
