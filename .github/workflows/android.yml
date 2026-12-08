@@ -53,10 +53,32 @@ jobs:
           ./gradlew --version
 
       - name: Run unit tests
-        run: ./gradlew test --no-daemon --stacktrace
+        shell: bash
+        run: |
+          set +e
+          ./gradlew test --no-daemon --stacktrace 2>&1 | tee /tmp/luna-gradle-test.log
+          result=${PIPESTATUS[0]}
+          if [ "$result" -ne 0 ]; then
+            echo "::error title=Gradle test failure::Last 60 log lines follow"
+            tail -n 60 /tmp/luna-gradle-test.log | while IFS= read -r line; do
+              echo "::error file=gradle-test.log::$line"
+            done
+            exit "$result"
+          fi
 
       - name: Assemble debug APK
-        run: ./gradlew assembleDebug --no-daemon --stacktrace
+        shell: bash
+        run: |
+          set +e
+          ./gradlew assembleDebug --no-daemon --stacktrace 2>&1 | tee /tmp/luna-gradle-assemble.log
+          result=${PIPESTATUS[0]}
+          if [ "$result" -ne 0 ]; then
+            echo "::error title=Gradle assemble failure::Last 60 log lines follow"
+            tail -n 60 /tmp/luna-gradle-assemble.log | while IFS= read -r line; do
+              echo "::error file=gradle-assemble.log::$line"
+            done
+            exit "$result"
+          fi
 
       - name: Verify APK
         run: |
