@@ -28,6 +28,10 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          # `tools` is a retired SDK package and fails with current cmdline-tools.
+          # Platform/build tools are installed explicitly in the next step.
+          packages: platform-tools
 
       - name: Verify Android SDK and install packages
         run: |
@@ -43,18 +47,25 @@ jobs:
       - name: Validate Gradle wrapper
         uses: gradle/actions/wrapper-validation@v4
 
+      - name: Verify Java and Gradle
+        run: |
+          java -version
+          ./gradlew --version
+
       - name: Run unit tests
-        run: ./gradlew testDebugUnitTest --no-daemon --stacktrace
+        run: ./gradlew test --no-daemon --stacktrace
 
       - name: Assemble debug APK
-        run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
+        run: ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Verify APK
         run: |
           APK="app/build/outputs/apk/debug/app-debug.apk"
           test -s "$APK"
+          unzip -t "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | grep -F "package: name='com.luna.music'"
           ls -lh "$APK"
-          file "$APK"
+          stat --format='APK size: %s bytes' "$APK"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4

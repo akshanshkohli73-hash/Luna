@@ -17,19 +17,17 @@ Run locally with a configured Android SDK and JDK 17:
 
 ## Verification status (2026-12-08)
 
-- An earlier remote-branch CI run failed at the Android SDK setup step; tests,
-  APK assembly and artifact upload did not run.
-- On this branch, CI run
-  [48011870626](https://github.com/akshanshkohli73-hash/Luna/actions/runs/48011870626)
-  failed at `android-actions/setup-android@v3`, before build execution.
-- Run
-  [48011950288](https://github.com/akshanshkohli73-hash/Luna/actions/runs/48011950288)
-  verified that the runner did not have `sdkmanager` available, so relying on a
-  preinstalled SDK is not viable. The workflow now uses the official SDK setup
-  action and explicitly verifies `sdkmanager` before installing packages. The
-  precise cause of the SDK action failure could not be determined because the
-  hosted Actions log endpoint returned EOF from this environment. No APK or
-  artifact has been produced; a successful SDK setup/build run is still needed.
+- Earlier Actions runs failed before Gradle. The job logs are not retrievable
+  in this environment (the GitHub Actions log download endpoint returned EOF).
+- Investigation of `android-actions/setup-android@v3` identified its default
+  package list as `tools platform-tools`. The legacy `tools` SDK package has
+  been retired and causes current SDK managers to exit with an error. The
+  workflow now overrides this with `packages: platform-tools`; platform 35 and
+  build-tools 35.0.0 are installed explicitly afterward.
+- The workflow performs `java -version`, `./gradlew --version`, `./gradlew
+  test`, and `./gradlew assembleDebug`, then validates the APK archive and
+  application ID before artifact upload. This correction still requires a
+  completed Actions run to verify an APK and downloadable artifact.
 - The current Agent Mode environment has no Java runtime or Android SDK, so a
   local Gradle build, unit-test run, APK generation and device test cannot be
   performed here. Do not treat source presence or workflow configuration as a
