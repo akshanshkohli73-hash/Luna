@@ -60,7 +60,7 @@ jobs:
           result=${PIPESTATUS[0]}
           if [ "$result" -ne 0 ]; then
             echo "::error title=Gradle test failure::Failure summary"
-            grep -Ei '(error|failure|failed|exception|could not|not found|unresolved reference|what went wrong|caused by|timed out|permission denied)' /tmp/luna-gradle-test.log | tail -n 25 | while IFS= read -r line; do
+            grep -E '^(e: |FAILURE:|\* What went wrong:|Execution failed for task|Caused by:)' /tmp/luna-gradle-test.log | head -n 30 | while IFS= read -r line; do
               echo "::error file=gradle-test.log::$line"
             done
             tail -n 12 /tmp/luna-gradle-test.log | while IFS= read -r line; do
