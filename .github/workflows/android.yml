@@ -1,0 +1,104 @@
+name: Build Luna Debug APK
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Test and assemble debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          # `tools` is a retired SDK package and fails with current cmdline-tools.
+          # Platform/build tools are installed explicitly in the next step.
+          packages: platform-tools
+
+      - name: Verify Android SDK and install packages
+        run: |
+          echo "ANDROID_HOME=${ANDROID_HOME:-unset}"
+          echo "ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT:-unset}"
+          command -v sdkmanager
+          yes | sdkmanager --licenses
+          sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Validate Gradle wrapper
+        uses: gradle/actions/wrapper-validation@v4
+
+      - name: Verify Java and Gradle
+        run: |
+          java -version
+          ./gradlew --version
+
+      - name: Run unit tests
+        shell: bash
+        run: |
+          set +e
+          timeout --signal=TERM --kill-after=30s 25m ./gradlew test --no-daemon --console=plain --stacktrace 2>&1 | tee /tmp/luna-gradle-test.log
+          result=${PIPESTATUS[0]}
+          if [ "$result" -ne 0 ]; then
+            echo "::error title=Gradle test failure::Failure summary"
+            grep -E '^(e: |FAILURE:|\* What went wrong:|Execution failed for task|Caused by:)' /tmp/luna-gradle-test.log | head -n 30 | while IFS= read -r line; do
+              echo "::error file=gradle-test.log::$line"
+            done
+            tail -n 12 /tmp/luna-gradle-test.log | while IFS= read -r line; do
+              echo "::error file=gradle-test.log::$line"
+            done
+            exit "$result"
+          fi
+
+      - name: Assemble debug APK
+        if: ${{ always() && !cancelled() }}
+        shell: bash
+        run: |
+          set +e
+          timeout --signal=TERM --kill-after=30s 20m ./gradlew assembleDebug --no-daemon --console=plain --stacktrace 2>&1 | tee /tmp/luna-gradle-assemble.log
+          result=${PIPESTATUS[0]}
+          if [ "$result" -ne 0 ]; then
+            echo "::error title=Gradle assemble failure::Failure summary"
+            grep -Ei '(error|failure|failed|exception|could not|not found|unresolved reference|what went wrong|caused by|timed out|permission denied)' /tmp/luna-gradle-assemble.log | tail -n 25 | while IFS= read -r line; do
+              echo "::error file=gradle-assemble.log::$line"
+            done
+            exit "$result"
+          fi
+
+      - name: Verify APK
+        if: ${{ always() && !cancelled() }}
+        run: |
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          unzip -t "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | grep -F "package: name='com.luna.music'"
+          ls -lh "$APK"
+          stat --format='APK size: %s bytes' "$APK"
+
+      - name: Upload APK artifact
+        if: ${{ always() && !cancelled() && hashFiles('app/build/outputs/apk/debug/app-debug.apk') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: Luna-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14

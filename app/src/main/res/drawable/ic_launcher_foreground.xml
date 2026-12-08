@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Simple crescent "Luna" mark -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,28a26,26 0,1 0,0 52,21 21,0 1,1 0,-52z" />
+</vector>
